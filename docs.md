@@ -1177,28 +1177,51 @@ Content-Type: application/json
 {
   "message": "사용자 지출 목록 조회 성공",
   "data": {
-    "totalAmount": 30000,
+    "totalAmount": 60000,
     "categoryAmounts": [
       {
         "categoryID": 2,
         "categoryName": "주거비",
-        "amount": 30000
+        "amount": 50000
+      },
+      {
+        "categoryID": 4,
+        "categoryName": "의류",
+        "amount": 10000
       }
     ],
     "list": [
       {
         "category": 2,
-        "date": "2023-11-14T02:11:10.000Z",
-        "amount": 20000,
+        "date": "2023-11-17T02:11:10.000Z",
+        "amount": 336000,
         "location": "원티드",
-        "content": "상품 결제"
+        "content": "상품 결제",
+        "isExclude": true
       },
       {
         "category": 2,
-        "date": "2023-11-14T02:11:12.000Z",
+        "date": "2023-11-16T15:11:12.000Z",
+        "amount": 30000,
+        "location": "원티드",
+        "content": "상품 결제",
+        "isExclude": false
+      },
+      {
+        "category": 2,
+        "date": "2023-11-16T15:11:12.000Z",
+        "amount": 20000,
+        "location": "원티드",
+        "content": "상품 결제",
+        "isExclude": false
+      },
+      {
+        "category": 4,
+        "date": "2023-11-16T15:11:12.000Z",
         "amount": 10000,
         "location": "원티드",
-        "content": "상품 결제"
+        "content": "상품 결제",
+        "isExclude": false
       }
     ]
   }
