@@ -20,6 +20,8 @@
 | 오늘 지출 추천 조회 |  `GET`   | `/expense/today/recommendation` |       O       |
 | 오늘 지출 안내 조회 |  `GET`   | `/expense/today/notification`   |       O       |
 
+<br>
+
 # 개요
 
 - 로그인 성공 이후의 요청에는 `Cookie Header`로 `JWT Token`을 포함해서 요청합니다.
@@ -58,6 +60,8 @@
   "statusCode": 400
 }
 ```
+
+<br>
 
 # 사용자
 
@@ -372,68 +376,7 @@ Content-Type: application/json
 }
 ```
 
-# 카테고리
-
-## 카테고리 조회
-
-- 카테고리 목록을 조회합니다.
-
-### URL
-
-```
-GET /category
-```
-
-### Success Response
-
-```http request
-HTTP/1.1 200 OK
-Set-Cookie: accessToken={JWT_TOKEN}
-Content-Type: application/json
-```
-
-```json lines
-{
-  "message": "카테고리 목록 조회 성공",
-  "data": [
-    {
-      "id": 1,
-      "type": "식비",
-      "createdAt": "2023-11-12T14:20:04.000Z",
-      "updatedAt": "2023-11-12T14:20:04.000Z"
-    },
-    {
-      "id": 2,
-      "type": "주거비",
-      "createdAt": "2023-11-12T14:20:04.000Z",
-      "updatedAt": "2023-11-12T14:20:04.000Z"
-    },
-    {
-      "id": 8,
-      "type": "기타",
-      "createdAt": "2023-11-12T14:20:04.000Z",
-      "updatedAt": "2023-11-12T14:20:04.000Z"
-    }
-  ]
-}
-```
-
-### Fail Response
-
-- 요청한 카테고리 목록이 존재하지 않을 경우
-
-```http request
-HTTP/1.1 404 Not Found
-Content-Type: application/json
-```
-
-```json
-{
-  "message": "카테고리 목록이 존재하지 않습니다.",
-  "error": "Not Found",
-  "statusCode": 404
-}
-```
+<br>
 
 # 카테고리
 
@@ -497,6 +440,8 @@ Content-Type: application/json
   "statusCode": 404
 }
 ```
+
+<br>
 
 # 예산
 
@@ -875,6 +820,8 @@ Content-Type: application/json
   ]
 }
 ```
+
+<br>
 
 # 지출
 
