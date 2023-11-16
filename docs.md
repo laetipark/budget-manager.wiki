@@ -13,7 +13,7 @@
 | 예산 추천 설계 조회    |  `GET`   | `/budget/recommendation`        |       O       |
 | 지출 정보 추가       |  `POST`  | `/expense`                      |       O       |
 | 지출 정보 변경       | `PATCH`  | `/expense/:id`                  |       O       |
-| 지출 합계 제외 정보 변경 | `PATCH`  | `/expense/exclude/:id`          |       O       |
+| 지출 합계 제외 변경 | `PATCH`  | `/expense/exclude/:id`          |       O       |
 | 지출 정보 삭제       | `DELETE` | `/expense/:id`                  |       O       |
 | 지출 정보 조회       |  `GET`   | `/expense/`                     |       O       |
 | 지출 상세 조회       |  `GET`   | `/expense/:id`                  |       O       |
