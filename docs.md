@@ -67,7 +67,7 @@
 
 ## 사용자 회원가입
 
-- 사용자 ID, 비밀번호, 비밀번호 확인을 입력 받은 후 `회원가입`을 진행한다.
+- `사용자 ID`, `비밀번호`, `비밀번호 확인`을 입력 받은 후 `회원가입`을 진행한다.
 
 ### URL
 
@@ -131,7 +131,7 @@ Content-Type: application/json
 }
 ```
 
-- `password`를 숫자, 문자, 특수문자 중 2가지 미만을 사용했을 경우
+- `password`를 `숫자`, `문자`, `특수문자` 중 `2가지 미만`을 사용했을 경우
 
 ```http request
 HTTP/1.1 400 Bad Request
@@ -146,7 +146,7 @@ Content-Type: application/json
 }
 ```
 
-- `password`에 3회 이상 연속되는 문자 사용하는 경우
+- `password`에 `3회 이상 연속되는 문자` 사용하는 경우
 
 ```http request
 HTTP/1.1 400 Bad Request
@@ -245,7 +245,7 @@ Content-Type: application/json
 
 ## 사용자 정보 조회
 
-- 사용자 정보를 조회합니다.
+- `사용자 정보`를 `조회`합니다.
 
 ### URL
 
@@ -292,7 +292,7 @@ Content-Type: application/json
 
 ## 사용자 정보 변경
 
-- 사용자 정보를 변경합니다.
+- `사용자 정보`를 `변경`합니다.
 
 ### URL
 
@@ -382,7 +382,7 @@ Content-Type: application/json
 
 ## 카테고리 목록 조회
 
-- 카테고리 목록을 조회합니다.
+- `카테고리 목록`을 `조회`합니다.
 
 ### URL
 
@@ -426,7 +426,7 @@ Content-Type: application/json
 
 ### Fail Response
 
-- 카테고리 목록이 존재하지 않을 경우
+- `카테고리 목록`이 존재하지 않을 경우
 
 ```http request
 HTTP/1.1 404 Not Found
@@ -447,7 +447,7 @@ Content-Type: application/json
 
 ## 예산 정보 추가
 
-- 사용자 예산 정보를 추가합니다.
+- `사용자 예산 정보`를 `추가`합니다.
 
 ### URL
 
@@ -492,7 +492,7 @@ Content-Type: application/json
 
 ### Fail Response
 
-- 이미 추가한 예상 정보인 경우
+- 이미 추가한 예산 정보인 경우
 
 ```http request
 HTTP/1.1 400 Bad Request
@@ -522,7 +522,7 @@ Content-Type: application/json
 }
 ```
 
-- 이미 추가한 예상 정보인 경우
+- 이미 추가한 예산 정보인 경우
 
 ```http request
 HTTP/1.1 400 Bad Request
@@ -539,7 +539,7 @@ Content-Type: application/json
 
 ## 예산 정보 변경
 
-- 사용자 예산 정보를 변경합니다.
+- `사용자 예산 정보`를 `변경`합니다.
 
 ### URL
 
@@ -616,7 +616,7 @@ Content-Type: application/json
 
 ## 예산 정보 조회
 
-- 사용자 예산 목록을 조회합니다.
+- `사용자 예산 목록`을 `조회`합니다.
 
 ### URL
 
@@ -654,7 +654,7 @@ Content-Type: application/json
 
 ### Fail Response
 
-- 요청한 예산 목록이 존재하지 않을 경우
+- 요청한 `예산 목록`이 존재하지 않을 경우
 
 ```http request
 HTTP/1.1 404 Not Found
@@ -671,8 +671,8 @@ Content-Type: application/json
 
 ## 예산 정보 변경
 
-- 사용자 예산 추천 설계를 조회합니다.
-    - 사용자가 입력한 예산 총 액수에 근접한 다른 사용자 10건을 가져옴
+- `사용자 예산 추천 설계`를 `조회합`니다.
+    - 사용자가 입력한 예산 총 액수에 근접한 `다른 사용자 예산 목록 10건`을 가져옴
 
 ### URL
 
@@ -827,7 +827,7 @@ Content-Type: application/json
 
 ## 지출 정보 추가
 
-- 사용자 지출 정보를 추가합니다.
+- `사용자 지출 정보`를 `추가`합니다.
 
 ### URL
 
@@ -868,7 +868,7 @@ Content-Type: application/json
 
 ### Fail Response
 
-- 요청한 카테고리가 존재하지 않을 경우
+- 요청한 `카테고리`가 존재하지 않을 경우
 
 ```http request
 HTTP/1.1 404 Not Found
@@ -885,7 +885,7 @@ Content-Type: application/json
 
 ## 지출 정보 변경
 
-- 사용자 지출 정보를 변경합니다.
+- `사용자 지출 정보`를 `변경`합니다.
 
 ### URL
 
@@ -927,7 +927,7 @@ Content-Type: application/json
 
 ### Fail Response
 
-- 생성한 사용자가 달라 접근 권한이 없는 사용자일 경우
+- 생성한 사용자가 달라 `접근 권한이 없는 사용자`일 경우
 
 ```http request
 HTTP/1.1 401 Unauthorized
@@ -942,7 +942,7 @@ Content-Type: application/json
 }
 ```
 
-- 지출 정보 변경에 실패할 경우
+- `지출 정보 변경`에 실패할 경우
 
 ```http request
 HTTP/1.1 500 Internal Server Error
@@ -959,7 +959,7 @@ Content-Type: application/json
 
 ## 지출 합계 제외 정보 변경
 
-- 사용자 지출의 합계 제외 정보를 변경합니다.
+- 사용자 지출의 `합계 제외 정보`를 `변경`합니다.
 
 ### URL
 
@@ -1082,7 +1082,7 @@ Content-Type: application/json
 }
 ```
 
-- 지출 정보 변경에 실패할 경우
+- `지출 정보 변경`에 실패할 경우
 
 ```http request
 HTTP/1.1 500 Internal Server Error
@@ -1130,7 +1130,7 @@ Content-Type: application/json
 
 ### Fail Response
 
-- 생성한 사용자가 달라 접근 권한이 없는 사용자일 경우
+- 생성한 사용자가 달라 `접근 권한이 없는 사용자`일 경우
 
 ```http request
 HTTP/1.1 401 Unauthorized
@@ -1147,7 +1147,7 @@ Content-Type: application/json
 
 ## 지출 목록 조회
 
-- 사용자 `지출 목록`을 조회합니다.
+- 사용자 `지출 목록`을 `조회`합니다.
 
 ### URL
 
@@ -1207,7 +1207,7 @@ Content-Type: application/json
 
 ## 오늘 지출 추천 조회
 
-- 설정한 `월별` 예산을 만족하기 위해 오늘 지출 가능한 금액을 `총액` 과 `카테고리 별 금액` 으로 제공합니다.
+- 설정한 `월별` 예산을 만족하기 위해 오늘 지출 가능한 금액을 `총액` 과 `카테고리 별 금액`을 `조회`합니다.
     - 기간 전체 예산을 초과 하더라도 `0원` 또는 `음수` 의 예산을 추천 받지 않도록 함.
 - 지출 상황에 맞는 `멘트` 노출합니다.
 
@@ -1268,7 +1268,7 @@ Content-Type: application/json
 
 ## 오늘 지출 안내 조회
 
-- 오늘 지출한 내용을 `총액` 과 `카테고리 별 금액` 을 알려줍니다.
+- 오늘 지출한 내용을 `총액` 과 `카테고리 별 금액` 을 `조회`합니다.
 - 카테고리 별 적정 금액, 지출금액의 차이를 `위험도(ratio)`로 나타냅니다. (단위: %)
     - 추천 금액 10,000원, 사용 금액 20,000원이면 200%
 
