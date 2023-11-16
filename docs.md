@@ -182,7 +182,7 @@ Content-Type: application/json
 
 ### URL
 
-```
+```http request
 POST /auth/login
 ```
 
@@ -249,7 +249,7 @@ Content-Type: application/json
 
 ### URL
 
-```
+```http request
 GET /user/me
 ```
 
@@ -296,7 +296,7 @@ Content-Type: application/json
 
 ### URL
 
-```
+```http request
 PATCH /user
 ```
 
@@ -386,7 +386,7 @@ Content-Type: application/json
 
 ### URL
 
-```
+```http request
 GET /category
 ```
 
@@ -451,7 +451,7 @@ Content-Type: application/json
 
 ### URL
 
-```
+```http request
 POST /budget
 ```
 
@@ -543,7 +543,7 @@ Content-Type: application/json
 
 ### URL
 
-```
+```http request
 PATCH /budget
 ```
 
@@ -620,7 +620,7 @@ Content-Type: application/json
 
 ### URL
 
-```
+```http request
 GET /budget
 ```
 
@@ -676,7 +676,7 @@ Content-Type: application/json
 
 ### URL
 
-```
+```http request
 GET /budget/recommendation
 ```
 
@@ -831,7 +831,7 @@ Content-Type: application/json
 
 ### URL
 
-```
+```http request
 POST /expense
 ```
 
@@ -889,7 +889,7 @@ Content-Type: application/json
 
 ### URL
 
-```
+```http request
 PATCH /expense/:id
 ```
 
@@ -963,7 +963,7 @@ Content-Type: application/json
 
 ### URL
 
-```
+```http request
 PATCH /expense/exclude/:id
 ```
 
@@ -1029,7 +1029,7 @@ Content-Type: application/json
 
 ### URL
 
-```
+```http request
 PATCH /expense/:id
 ```
 
@@ -1103,7 +1103,7 @@ Content-Type: application/json
 
 ### URL
 
-```
+```http request
 DELETE /expense/:id
 ```
 
@@ -1151,7 +1151,7 @@ Content-Type: application/json
 
 ### URL
 
-```
+```http request
 GET /expenses
 ```
 
