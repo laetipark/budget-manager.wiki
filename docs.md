@@ -993,7 +993,7 @@ Content-Type: application/json
 
 ### Fail Response
 
-- 생성한 사용자가 달라 접근 권한이 없는 사용자일 경우
+- 생성한 사용자가 달라 `접근 권한이 없는 사용자`일 경우
 
 ```http request
 HTTP/1.1 401 Unauthorized
@@ -1008,7 +1008,7 @@ Content-Type: application/json
 }
 ```
 
-- 지출 정보 변경에 실패할 경우
+- `지출 정보 변경`에 `실패`할 경우
 
 ```http request
 HTTP/1.1 500 Internal Server Error
@@ -1025,7 +1025,7 @@ Content-Type: application/json
 
 ## 지출 정보 변경
 
-- 사용자 지출 정보를 변경합니다.
+- 사용자 `지출 정보`를 `변경`합니다.
 
 ### URL
 
@@ -1067,7 +1067,7 @@ Content-Type: application/json
 
 ### Fail Response
 
-- 생성한 사용자가 달라 접근 권한이 없는 사용자일 경우
+- 생성한 사용자가 달라 `접근 권한이 없는 사용자`일 경우
 
 ```http request
 HTTP/1.1 401 Unauthorized
@@ -1099,7 +1099,7 @@ Content-Type: application/json
 
 ## 지출 정보 삭제
 
-- 사용자 지출 정보를 삭제합니다.
+- 사용자 `지출 정보`를 `삭제`합니다.
 
 ### URL
 
@@ -1147,7 +1147,7 @@ Content-Type: application/json
 
 ## 지출 목록 조회
 
-- 사용자 지출 목록을 조회합니다.
+- 사용자 `지출 목록`을 조회합니다.
 
 ### URL
 
@@ -1199,6 +1199,110 @@ Content-Type: application/json
         "amount": 10000,
         "location": "원티드",
         "content": "상품 결제"
+      }
+    ]
+  }
+}
+```
+
+## 오늘 지출 추천 조회
+
+- 설정한 `월별` 예산을 만족하기 위해 오늘 지출 가능한 금액을 `총액` 과 `카테고리 별 금액` 으로 제공합니다.
+    - 기간 전체 예산을 초과 하더라도 `0원` 또는 `음수` 의 예산을 추천 받지 않도록 함.
+- 지출 상황에 맞는 `멘트` 노출합니다.
+
+### URL
+
+```
+GET /expenses/today/recommendation
+```
+
+### Success Response
+
+```http request
+HTTP/1.1 200 OK
+Set-Cookie: accessToken={JWT_TOKEN}
+Content-Type: application/json
+```
+
+```json lines
+{
+  "message": "사용자 오늘 지출 추천 조회 성공",
+  "data": {
+    "totalBudget": {
+      "monthlyBudget": 1200000,
+      "remainingBudget": 804000,
+      "recommendExpenseAmount": 40000,
+      "availableExpenseAmount": 57400,
+      "message": "절약을 잘 실천하고 계세요! 오늘도 절약 도전!"
+    },
+    "categoryBudget": [
+      {
+        "categoryID": 1,
+        "monthlyBudget": 400000,
+        "remainingBudget": 400000,
+        "recommendExpenseAmount": 13300,
+        "availableExpenseAmount": 28500,
+        "message": "절약을 잘 실천하고 계세요! 오늘도 절약 도전!"
+      },
+      {
+        "categoryID": 2,
+        "monthlyBudget": 400000,
+        "remainingBudget": 4000,
+        "recommendExpenseAmount": 13300,
+        "availableExpenseAmount": 200,
+        "message": "추천 지출 금액을 초과하였어요. 절약해주세요!"
+      },
+      {
+        "categoryID": 4,
+        "monthlyBudget": 400000,
+        "remainingBudget": 400000,
+        "recommendExpenseAmount": 13300,
+        "availableExpenseAmount": 28500,
+        "message": "절약을 잘 실천하고 계세요! 오늘도 절약 도전!"
+      }
+    ]
+  }
+}
+```
+
+## 오늘 지출 안내 조회
+
+- 오늘 지출한 내용을 `총액` 과 `카테고리 별 금액` 을 알려줍니다.
+- 카테고리 별 적정 금액, 지출금액의 차이를 `위험도(ratio)`로 나타냅니다. (단위: %)
+    - 추천 금액 10,000원, 사용 금액 20,000원이면 200%
+
+### URL
+
+```
+GET /expenses/today/notification
+```
+
+### Success Response
+
+```http request
+HTTP/1.1 200 OK
+Set-Cookie: accessToken={JWT_TOKEN}
+Content-Type: application/json
+```
+
+```json lines
+{
+  "message": "사용자 오늘 지출 안내 조회 성공",
+  "data": {
+    "totalTodayExpenseAmount": 60000,
+    "recommendExpenseRatios": [
+      {
+        "categoryID": 2,
+        "recommendExpenseAmount": 13300,
+        "todayExpenseAmount": 50000,
+        "ratio": 376
+      },
+      {
+        "categoryID": 4,
+        "recommendExpenseAmount": 13300,
+        "todayExpenseAmount": 10000,
+        "ratio": 75
       }
     ]
   }
