@@ -157,7 +157,7 @@ Content-Type: application/json
 }
 ```
 
-- `password`와 `confirmPassword`이 일치하지 않을 경우
+- 요청한 `password`와 `confirmPassword`이 일치하지 않을 경우
 
 ```http request
 HTTP/1.1 409 Conflict
@@ -327,7 +327,7 @@ Content-Type: application/json
 
 ### Fail Response
 
-- `previousPassword`가 사용자 기존 `password`와 일치하지 않을 경우
+- 요청한 `previousPassword`가 사용자 기존 `password`와 일치하지 않을 경우
 
 ```http request
 HTTP/1.1 400 Bad Request
@@ -342,7 +342,7 @@ Content-Type: application/json
 }
 ```
 
-- `password`와 `confirmPassword`가 일치하지 않을 경우
+- 요청한 `password`와 `confirmPassword`가 일치하지 않을 경우
 
 ```http request
 HTTP/1.1 409 Conflict
@@ -420,7 +420,7 @@ Content-Type: application/json
 
 ### Fail Response
 
-- 카테고리 목록이 존재하지 않을 경우
+- 요청한 카테고리 목록이 존재하지 않을 경우
 
 ```http request
 HTTP/1.1 404 Not Found
@@ -562,7 +562,7 @@ Content-Type: application/json
 }
 ```
 
-- 요청된 카테고리의 `categoryID`가 중복되어 있을 경우
+- 요청한 카테고리의 `categoryID`가 중복되어 있을 경우
 
 ```http request
 HTTP/1.1 400 Bad Request
@@ -639,7 +639,7 @@ Content-Type: application/json
 
 ### Fail Response
 
-- 이미 추가한 예상 정보인 경우
+- 이미 추가한 예산 정보인 경우
 
 ```http request
 HTTP/1.1 400 Bad Request
@@ -666,5 +666,594 @@ Content-Type: application/json
   "message": "예산 목록의 카테고리가 중복되어 있습니다.",
   "error": "Bad Request",
   "statusCode": 400
+}
+```
+
+## 예산 정보 조회
+
+- 사용자 예산 목록을 조회합니다.
+
+### URL
+
+```
+GET /budget
+```
+
+### Success Response
+
+```http request
+HTTP/1.1 200 OK
+Set-Cookie: accessToken={JWT_TOKEN}
+Content-Type: application/json
+```
+
+```json lines
+{
+  "message": "예산 갱신 성공",
+  "data": [
+    {
+      "categoryID": 1,
+      "amount": 400000
+    },
+    {
+      "categoryID": 2,
+      "amount": 200000
+    },
+    {
+      "categoryID": 4,
+      "amount": 400000
+    }
+  ]
+}
+```
+
+### Fail Response
+
+- 요청한 예산 목록이 존재하지 않을 경우
+
+```http request
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+```
+
+```json
+{
+  "message": "등록한 예산 목록이 존재하지 않습니다.",
+  "error": "Not Found",
+  "statusCode": 404
+}
+```
+
+## 예산 정보 변경
+
+- 사용자 예산 추천 설계를 조회합니다.
+    - 사용자가 입력한 예산 총 액수에 근접한 다른 사용자 10건을 가져옴
+
+### URL
+
+```
+GET /budget/recommendation
+```
+
+### Request Body
+
+| Name   |  Type  | Description | Required |
+|--------|:------:|-------------|:--------:|
+| amount | number | 예산 총 액수     |    O     |
+
+### Success Response
+
+```http request
+HTTP/1.1 200 OK
+Set-Cookie: accessToken={JWT_TOKEN}
+Content-Type: application/json
+```
+
+```json lines
+{
+  "message": "사용자 예산 추천 설계 성공",
+  "data": [
+    {
+      "userID": "2",
+      "budgets": [
+        {
+          "categoryID": "1",
+          "amount": 400000
+        },
+        {
+          "categoryID": "3",
+          "amount": 200000
+        }
+      ]
+    },
+    {
+      "userID": "3",
+      "budgets": [
+        {
+          "categoryID": "1",
+          "amount": 660000
+        },
+        {
+          "categoryID": "3",
+          "amount": 330000
+        },
+        {
+          "categoryID": "8",
+          "amount": 10000
+        }
+      ]
+    },
+    {
+      "userID": "4",
+      "budgets": [
+        {
+          "categoryID": "1",
+          "amount": 660000
+        },
+        {
+          "categoryID": "3",
+          "amount": 330000
+        },
+        {
+          "categoryID": "8",
+          "amount": 10000
+        }
+      ]
+    },
+    {
+      "userID": "5",
+      "budgets": [
+        {
+          "categoryID": "1",
+          "amount": 400000
+        },
+        {
+          "categoryID": "2",
+          "amount": 400000
+        }
+      ]
+    },
+    {
+      "userID": "6",
+      "budgets": [
+        {
+          "categoryID": "1",
+          "amount": 620000
+        },
+        {
+          "categoryID": "2",
+          "amount": 110000
+        },
+        {
+          "categoryID": "3",
+          "amount": 250000
+        },
+        {
+          "categoryID": "8",
+          "amount": 20000
+        }
+      ]
+    },
+    {
+      "userID": "7",
+      "budgets": [
+        {
+          "categoryID": "1",
+          "amount": 620000
+        },
+        {
+          "categoryID": "2",
+          "amount": 110000
+        },
+        {
+          "categoryID": "3",
+          "amount": 250000
+        },
+        {
+          "categoryID": "8",
+          "amount": 20000
+        }
+      ]
+    },
+    {
+      "userID": "9",
+      "budgets": [
+        {
+          "categoryID": "1",
+          "amount": 400000
+        },
+        {
+          "categoryID": "2",
+          "amount": 400000
+        },
+        {
+          "categoryID": "4",
+          "amount": 400000
+        }
+      ]
+    }
+  ]
+}
+```
+
+# 지출
+
+## 지출 정보 추가
+
+- 사용자 지출 정보를 추가합니다.
+
+### URL
+
+```
+POST /expense
+```
+
+### Request Body
+
+| Name       |  Type  | Description | Required |
+|------------|:------:|-------------|:--------:|
+| categoryID | number | 카테고리 ID     |    O     |
+| date       |  Date  | 지출 일시       |    O     |
+| amount     | number | 지출 액수       |    O     |
+| location   | string | 지출 거래처      |    O     |
+| content    | string | 지출 내용       |    O     |
+
+### Success Response
+
+```http request
+HTTP/1.1 201 Created
+Set-Cookie: accessToken={JWT_TOKEN}
+Content-Type: application/json
+```
+
+```json lines
+{
+  "message": "사용자 지출 추가 성공",
+  "data": {
+    "categoryID": 2,
+    "date": "2023-11-14T11:11:12",
+    "amount": 10000,
+    "location": "원티드",
+    "content": "상품 결제"
+  }
+}
+```
+
+### Fail Response
+
+- 요청한 카테고리가 존재하지 않을 경우
+
+```http request
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+```
+
+```json
+{
+  "message": "카테고리 정보가 존재하지 않습니다.",
+  "error": "Not Found",
+  "statusCode": 404
+}
+```
+
+## 지출 정보 변경
+
+- 사용자 지출 정보를 변경합니다.
+
+### URL
+
+```
+PATCH /expense/:id
+```
+
+### Request Body
+
+| Name       |  Type  | Description | Required |
+|------------|:------:|-------------|:--------:|
+| id         | number | 지출 ID       |    O     |
+| categoryID | number | 카테고리 ID     |    O     |
+| date       |  Date  | 지출 일시       |    O     |
+| amount     | number | 지출 액수       |    O     |
+| location   | string | 지출 거래처      |    O     |
+| content    | string | 지출 내용       |    O     |
+
+### Success Response
+
+```http request
+HTTP/1.1 200 OK
+Set-Cookie: accessToken={JWT_TOKEN}
+Content-Type: application/json
+```
+
+```json lines
+{
+  "message": "사용자 지출 변경 성공",
+  "data": {
+    "categoryID": 2,
+    "date": "2023-11-14T11:11:10",
+    "amount": 20000,
+    "location": "원티드",
+    "content": "상품 결제"
+  }
+}
+```
+
+### Fail Response
+
+- 생성한 사용자가 달라 접근 권한이 없는 사용자일 경우
+
+```http request
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+```
+
+```json
+{
+  "message": "인증된 사용자가 아닙니다.",
+  "error": "Unauthorized",
+  "statusCode": 401
+}
+```
+
+- 지출 정보 변경에 실패할 경우
+
+```http request
+HTTP/1.1 500 Internal Server Error
+Content-Type: application/json
+```
+
+```json
+{
+  "message": "지출 변경에 실패하였습니다.",
+  "error": "Internal Server Error",
+  "statusCode": 500
+}
+```
+
+## 지출 합계 제외 정보 변경
+
+- 사용자 지출의 합계 제외 정보를 변경합니다.
+
+### URL
+
+```
+PATCH /expense/exclude/:id
+```
+
+### Request Body
+
+| Name      |  Type   | Description | Required |
+|-----------|:-------:|-------------|:--------:|
+| id        | number  | 지출 ID       |    O     |
+| isExclude | boolean | 합계 제외 여부    |    O     |
+
+### Success Response
+
+```http request
+HTTP/1.1 200 OK
+Set-Cookie: accessToken={JWT_TOKEN}
+Content-Type: application/json
+```
+
+```json lines
+{
+  "message": "지출 헙계 제외 정보 변경 성공",
+  "data": {
+    "isExclude": true
+  }
+}
+```
+
+### Fail Response
+
+- 생성한 사용자가 달라 접근 권한이 없는 사용자일 경우
+
+```http request
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+```
+
+```json
+{
+  "message": "인증된 사용자가 아닙니다.",
+  "error": "Unauthorized",
+  "statusCode": 401
+}
+```
+
+- 지출 정보 변경에 실패할 경우
+
+```http request
+HTTP/1.1 500 Internal Server Error
+Content-Type: application/json
+```
+
+```json
+{
+  "message": "지출 변경에 실패하였습니다.",
+  "error": "Internal Server Error",
+  "statusCode": 500
+}
+```
+
+## 지출 정보 변경
+
+- 사용자 지출 정보를 변경합니다.
+
+### URL
+
+```
+PATCH /expense/:id
+```
+
+### Request Body
+
+| Name       |  Type  | Description | Required |
+|------------|:------:|-------------|:--------:|
+| id         | number | 지출 ID       |    O     |
+| categoryID | number | 카테고리 ID     |    O     |
+| date       |  Date  | 지출 일시       |    O     |
+| amount     | number | 지출 액수       |    O     |
+| location   | string | 지출 거래처      |    O     |
+| content    | string | 지출 내용       |    O     |
+
+### Success Response
+
+```http request
+HTTP/1.1 200 OK
+Set-Cookie: accessToken={JWT_TOKEN}
+Content-Type: application/json
+```
+
+```json lines
+{
+  "message": "사용자 지출 변경 성공",
+  "data": {
+    "categoryID": 2,
+    "date": "2023-11-14T11:11:10",
+    "amount": 20000,
+    "location": "원티드",
+    "content": "상품 결제"
+  }
+}
+```
+
+### Fail Response
+
+- 생성한 사용자가 달라 접근 권한이 없는 사용자일 경우
+
+```http request
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+```
+
+```json
+{
+  "message": "인증된 사용자가 아닙니다.",
+  "error": "Unauthorized",
+  "statusCode": 401
+}
+```
+
+- 지출 정보 변경에 실패할 경우
+
+```http request
+HTTP/1.1 500 Internal Server Error
+Content-Type: application/json
+```
+
+```json
+{
+  "message": "지출 변경에 실패하였습니다.",
+  "error": "Internal Server Error",
+  "statusCode": 500
+}
+```
+
+## 지출 정보 삭제
+
+- 사용자 지출 정보를 삭제합니다.
+
+### URL
+
+```
+DELETE /expense/:id
+```
+
+### Request Body
+
+| Name |  Type  | Description | Required |
+|------|:------:|-------------|:--------:|
+| id   | number | 지출 ID       |    O     |
+
+### Success Response
+
+```http request
+HTTP/1.1 200 OK
+Set-Cookie: accessToken={JWT_TOKEN}
+Content-Type: application/json
+```
+
+```json lines
+{
+  "message": "사용자 지출 정보 삭제 성공",
+  "data": "3"
+}
+```
+
+### Fail Response
+
+- 생성한 사용자가 달라 접근 권한이 없는 사용자일 경우
+
+```http request
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+```
+
+```json
+{
+  "message": "인증된 사용자가 아닙니다.",
+  "error": "Unauthorized",
+  "statusCode": 401
+}
+```
+
+## 지출 목록 조회
+
+- 사용자 지출 목록을 조회합니다.
+
+### URL
+
+```
+GET /expenses
+```
+
+### Request Body
+
+| Name       |  Type  | Description | Required |
+|------------|:------:|-------------|:--------:|
+| minAmount  | number | 최소 지출 액수    |    X     |
+| maxAmount  | number | 최대 지출 액수    |    X     |
+| categoryID | number | 검색 카테고리 ID  |    X     |
+| beginDate  | number | 검색 시작 일자    |    O     |
+| endDate    | number | 검색 끝 일자     |    O     |
+
+### Success Response
+
+```http request
+HTTP/1.1 200 OK
+Set-Cookie: accessToken={JWT_TOKEN}
+Content-Type: application/json
+```
+
+```json lines
+{
+  "message": "사용자 지출 목록 조회 성공",
+  "data": {
+    "totalAmount": 30000,
+    "categoryAmounts": [
+      {
+        "categoryID": 2,
+        "categoryName": "주거비",
+        "amount": 30000
+      }
+    ],
+    "list": [
+      {
+        "category": 2,
+        "date": "2023-11-14T02:11:10.000Z",
+        "amount": 20000,
+        "location": "원티드",
+        "content": "상품 결제"
+      },
+      {
+        "category": 2,
+        "date": "2023-11-14T02:11:12.000Z",
+        "amount": 10000,
+        "location": "원티드",
+        "content": "상품 결제"
+      }
+    ]
+  }
 }
 ```
