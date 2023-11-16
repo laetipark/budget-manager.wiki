@@ -1,24 +1,24 @@
 # API 목록
 
-| Title          |  Method  | Path                            | Authorization |
-|----------------|:--------:|---------------------------------|:-------------:|
-| 사용자 회원가입       |  `POST`  | `/auth/register`                |       X       |
-| 사용자 로그인        |  `POST`  | `/auth/login`                   |       X       |
-| 사용자 정보 변경      | `PATCH`  | `/users`                        |       O       |
-| 사용자 정보 조회      |  `GET`   | `/users/me`                     |       O       |
-| 카테고리 목록 조회     |  `GET`   | `/category`                     |       O       |
-| 예산 정보 추가       |  `POST`  | `/budget`                       |       O       |
-| 예산 정보 변경       | `PATCH`  | `/budget`                       |       O       |
-| 예산 정보 조회       |  `GET`   | `/budget`                       |       O       |
-| 예산 추천 설계 조회    |  `GET`   | `/budget/recommendation`        |       O       |
-| 지출 정보 추가       |  `POST`  | `/expense`                      |       O       |
-| 지출 정보 변경       | `PATCH`  | `/expense/:id`                  |       O       |
+| Title       |  Method  | Path                            | Authorization |
+|-------------|:--------:|---------------------------------|:-------------:|
+| 사용자 회원가입    |  `POST`  | `/auth/register`                |       X       |
+| 사용자 로그인     |  `POST`  | `/auth/login`                   |       X       |
+| 사용자 정보 변경   | `PATCH`  | `/users`                        |       O       |
+| 사용자 정보 조회   |  `GET`   | `/users/me`                     |       O       |
+| 카테고리 목록 조회  |  `GET`   | `/category`                     |       O       |
+| 예산 정보 추가    |  `POST`  | `/budget`                       |       O       |
+| 예산 정보 변경    | `PATCH`  | `/budget`                       |       O       |
+| 예산 정보 조회    |  `GET`   | `/budget`                       |       O       |
+| 예산 추천 설계 조회 |  `GET`   | `/budget/recommendation`        |       O       |
+| 지출 정보 추가    |  `POST`  | `/expense`                      |       O       |
+| 지출 정보 변경    | `PATCH`  | `/expense/:id`                  |       O       |
 | 지출 합계 제외 변경 | `PATCH`  | `/expense/exclude/:id`          |       O       |
-| 지출 정보 삭제       | `DELETE` | `/expense/:id`                  |       O       |
-| 지출 정보 조회       |  `GET`   | `/expense/`                     |       O       |
-| 지출 상세 조회       |  `GET`   | `/expense/:id`                  |       O       |
-| 오늘 지출 추천 조회    |  `GET`   | `/expense/today/recommendation` |       O       |
-| 오늘 지출 안내 조회    |  `GET`   | `/expense/today/notification`   |       O       |
+| 지출 정보 삭제    | `DELETE` | `/expense/:id`                  |       O       |
+| 지출 정보 조회    |  `GET`   | `/expense/`                     |       O       |
+| 지출 상세 조회    |  `GET`   | `/expense/:id`                  |       O       |
+| 오늘 지출 추천 조회 |  `GET`   | `/expense/today/recommendation` |       O       |
+| 오늘 지출 안내 조회 |  `GET`   | `/expense/today/notification`   |       O       |
 
 # 개요
 
@@ -110,7 +110,7 @@ Content-Type: application/json
 }
 ```
 
-- 비밀번호가 10자 미만일 경우
+- `password`가 10자 미만일 경우
 
 ```http request
 HTTP/1.1 400 Bad Request
@@ -127,7 +127,7 @@ Content-Type: application/json
 }
 ```
 
-- 비밀번호를 숫자, 문자, 특수문자 중 2가지 미만을 사용했을 경우
+- `password`를 숫자, 문자, 특수문자 중 2가지 미만을 사용했을 경우
 
 ```http request
 HTTP/1.1 400 Bad Request
@@ -142,7 +142,7 @@ Content-Type: application/json
 }
 ```
 
-- 비밀번호에 3회 이상 연속되는 문자 사용하는 경우
+- `password`에 3회 이상 연속되는 문자 사용하는 경우
 
 ```http request
 HTTP/1.1 400 Bad Request
@@ -157,7 +157,7 @@ Content-Type: application/json
 }
 ```
 
-- 비밀번호와 비밀번호 확인이 일치하지 않을 경우
+- `password`와 `confirmPassword`이 일치하지 않을 경우
 
 ```http request
 HTTP/1.1 409 Conflict
@@ -174,7 +174,7 @@ Content-Type: application/json
 
 ## 사용자 로그인
 
-- 사용자 ID, 비밀번호를 통해 `JWT` 토큰을 발급받은 후 `로그인`한다.
+- 사용자 `ID`, `password`를 통해 `JWT` 토큰을 발급받은 후 `로그인`한다.
 
 ### URL
 
@@ -209,7 +209,7 @@ Content-Type: application/json
 
 ### Fail Response
 
-- 비밀번호가 일치하지 않은 경우
+- `password`가 일치하지 않은 경우
 
 ```http request
 HTTP/1.1 401 Unauthorized
@@ -236,5 +236,138 @@ Content-Type: application/json
   "message": "사용자 정보가 존재하지 않습니다.",
   "error": "Unauthorized",
   "statusCode": 401
+}
+```
+
+## 사용자 정보 조회
+
+- 사용자 정보를 조회합니다.
+
+### URL
+
+```
+GET /user/me
+```
+
+### Success Response
+
+```http request
+HTTP/1.1 200 OK
+Set-Cookie: accessToken={JWT_TOKEN}
+Content-Type: application/json
+```
+
+```json
+{
+  "message": "사용자 정보 조회 성공",
+  "data": {
+    "id": 1,
+    "username": "test01",
+    "isRecommendNotified": true,
+    "isExpenseNotified": true
+  }
+}
+```
+
+### Fail Response
+
+- 존재하지 않는 `username`일 경우
+
+```http request
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+```
+
+```json
+{
+  "message": "사용자 정보가 존재하지 않습니다.",
+  "error": "Unauthorized",
+  "statusCode": 401
+}
+```
+
+## 사용자 정보 변경
+
+- 사용자 정보를 변경합니다.
+
+### URL
+
+```
+PATCH /user
+```
+
+### Request Body
+
+| Name                |  Type  | Description    | Required |
+|---------------------|:------:|----------------|:--------:|
+| previousPassword    | string | 사용자 이전 비밀번호    |    O     |
+| password            | string | 사용자 새 비밀번호     |    O     |
+| confirmPassword     | string | 사용자 새 비밀번호 확인  |    O     |
+| isRecommendNotified | string | 오늘 지출 추천 알림 여부 |    O     |
+| isExpenseNotified   | string | 오늘 지출 안내 알림 여부 |    O     |
+
+### Success Response
+
+```http request
+HTTP/1.1 200 OK
+Set-Cookie: accessToken={JWT_TOKEN}
+Content-Type: application/json
+```
+
+```json
+{
+  "message": "사용자 정보 갱신 성공",
+  "data": {
+    "id": 10,
+    "isRecommendNotified": true,
+    "isExpenseNotified": true
+  }
+}
+```
+
+### Fail Response
+
+- `previousPassword`가 사용자 기존 `password`와 일치하지 않을 경우
+
+```http request
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+```
+
+```json
+{
+  "message": "비밀번호가 일치하지 않습니다.",
+  "error": "Bad Request",
+  "statusCode": 400
+}
+```
+
+- `password`와 `confirmPassword`가 일치하지 않을 경우
+
+```http request
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+```
+
+```json
+{
+  "message": "비밀번호와 비밀번호 확인이 일치하지 않습니다.",
+  "error": "Conflict",
+  "statusCode": 409
+}
+```
+
+- `Database`에서 사용자 변경이 실패할 경우
+
+```http request
+HTTP/1.1 500 Internal Server Error
+Content-Type: application/json
+```
+
+```json
+{
+  "message": "사용자 변경에 실패하였습니다.",
+  "error": "Internal Server Error",
+  "statusCode": 500
 }
 ```
