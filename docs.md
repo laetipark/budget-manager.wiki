@@ -371,3 +371,300 @@ Content-Type: application/json
   "statusCode": 500
 }
 ```
+
+# 카테고리
+
+## 카테고리 조회
+
+- 카테고리 목록을 조회합니다.
+
+### URL
+
+```
+GET /category
+```
+
+### Success Response
+
+```http request
+HTTP/1.1 200 OK
+Set-Cookie: accessToken={JWT_TOKEN}
+Content-Type: application/json
+```
+
+```json lines
+{
+  "message": "카테고리 목록 조회 성공",
+  "data": [
+    {
+      "id": 1,
+      "type": "식비",
+      "createdAt": "2023-11-12T14:20:04.000Z",
+      "updatedAt": "2023-11-12T14:20:04.000Z"
+    },
+    {
+      "id": 2,
+      "type": "주거비",
+      "createdAt": "2023-11-12T14:20:04.000Z",
+      "updatedAt": "2023-11-12T14:20:04.000Z"
+    },
+    {
+      "id": 8,
+      "type": "기타",
+      "createdAt": "2023-11-12T14:20:04.000Z",
+      "updatedAt": "2023-11-12T14:20:04.000Z"
+    }
+  ]
+}
+```
+
+### Fail Response
+
+- 카테고리 목록이 존재하지 않을 경우
+
+```http request
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+```
+
+```json
+{
+  "message": "카테고리 목록이 존재하지 않습니다.",
+  "error": "Not Found",
+  "statusCode": 404
+}
+```
+
+# 카테고리
+
+## 카테고리 목록 조회
+
+- 카테고리 목록을 조회합니다.
+
+### URL
+
+```
+GET /category
+```
+
+### Success Response
+
+```http request
+HTTP/1.1 200 OK
+Set-Cookie: accessToken={JWT_TOKEN}
+Content-Type: application/json
+```
+
+```json lines
+{
+  "message": "카테고리 목록 조회 성공",
+  "data": [
+    {
+      "id": 1,
+      "type": "식비",
+      "createdAt": "2023-11-12T14:20:04.000Z",
+      "updatedAt": "2023-11-12T14:20:04.000Z"
+    },
+    {
+      "id": 2,
+      "type": "주거비",
+      "createdAt": "2023-11-12T14:20:04.000Z",
+      "updatedAt": "2023-11-12T14:20:04.000Z"
+    },
+    {
+      "id": 8,
+      "type": "기타",
+      "createdAt": "2023-11-12T14:20:04.000Z",
+      "updatedAt": "2023-11-12T14:20:04.000Z"
+    }
+  ]
+}
+```
+
+### Fail Response
+
+- 카테고리 목록이 존재하지 않을 경우
+
+```http request
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+```
+
+```json
+{
+  "message": "카테고리 목록이 존재하지 않습니다.",
+  "error": "Not Found",
+  "statusCode": 404
+}
+```
+
+# 예산
+
+## 예산 정보 추가
+
+- 사용자 예산 정보를 추가합니다.
+
+### URL
+
+```
+POST /budget
+```
+
+### Request Body
+
+| Name       |  Type  | Description  | Required |
+|------------|:------:|--------------|:--------:|
+| categoryID | number | 카테고리 ID      |    O     |
+| amount     | number | 카테고리 별 예산 액수 |    O     |
+
+### Success Response
+
+```http request
+HTTP/1.1 201 Created
+Set-Cookie: accessToken={JWT_TOKEN}
+Content-Type: application/json
+```
+
+```json lines
+{
+  "message": "사용자 예산 추가 성공",
+  "data": [
+    {
+      "categoryID": 1,
+      "amount": 400000
+    },
+    {
+      "categoryID": 2,
+      "amount": 400000
+    },
+    {
+      "categoryID": 4,
+      "amount": 400000
+    }
+  ]
+}
+```
+
+### Fail Response
+
+- 이미 추가한 예상 정보인 경우
+
+```http request
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+```
+
+```json
+{
+  "message": "예산 정보가 이미 추가 되어있습니다.",
+  "error": "Bad Request",
+  "statusCode": 400
+}
+```
+
+- 요청된 카테고리의 `categoryID`가 중복되어 있을 경우
+
+```http request
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+```
+
+```json
+{
+  "message": "예산 목록의 카테고리가 중복되어 있습니다.",
+  "error": "Bad Request",
+  "statusCode": 400
+}
+```
+
+- 이미 추가한 예상 정보인 경우
+
+```http request
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+```
+
+```json
+{
+  "message": "예산 정보가 이미 추가 되어있습니다.",
+  "error": "Bad Request",
+  "statusCode": 400
+}
+```
+
+## 예산 정보 변경
+
+- 사용자 예산 정보를 변경합니다.
+
+### URL
+
+```
+PATCH /budget
+```
+
+### Request Body
+
+| Name       |  Type  | Description  | Required |
+|------------|:------:|--------------|:--------:|
+| categoryID | number | 카테고리 ID      |    O     |
+| amount     | number | 카테고리 별 예산 액수 |    O     |
+
+### Success Response
+
+```http request
+HTTP/1.1 200 OK
+Set-Cookie: accessToken={JWT_TOKEN}
+Content-Type: application/json
+```
+
+```json lines
+{
+  "message": "예산 갱신 성공",
+  "data": [
+    {
+      "categoryID": 1,
+      "amount": 400000
+    },
+    {
+      "categoryID": 2,
+      "amount": 200000
+    },
+    {
+      "categoryID": 4,
+      "amount": 400000
+    }
+  ]
+}
+```
+
+### Fail Response
+
+- 이미 추가한 예상 정보인 경우
+
+```http request
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+```
+
+```json
+{
+  "message": "예산 정보가 이미 추가 되어있습니다.",
+  "error": "Bad Request",
+  "statusCode": 400
+}
+```
+
+- 요청된 카테고리의 `categoryID`가 중복되어 있을 경우
+
+```http request
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+```
+
+```json
+{
+  "message": "예산 목록의 카테고리가 중복되어 있습니다.",
+  "error": "Bad Request",
+  "statusCode": 400
+}
+```
