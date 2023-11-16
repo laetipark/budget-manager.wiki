@@ -1213,7 +1213,7 @@ Content-Type: application/json
 
 ### URL
 
-```
+```http request
 GET /expenses/today/recommendation
 ```
 
@@ -1274,7 +1274,7 @@ Content-Type: application/json
 
 ### URL
 
-```
+```http request
 GET /expenses/today/notification
 ```
 
