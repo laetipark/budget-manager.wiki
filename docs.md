@@ -1256,33 +1256,36 @@ Content-Type: application/json
       "monthlyBudget": 1200000,
       "remainingBudget": 804000,
       "recommendExpenseAmount": 40000,
-      "availableExpenseAmount": 57400,
-      "message": "절약을 잘 실천하고 계세요! 오늘도 절약 도전!"
+      "availableExpenseAmount": 73000,
+      "message": "😊 절약을 잘 실천하고 계세요! 오늘도 절약 도전!"
     },
     "categoryBudget": [
       {
         "categoryID": 1,
+        "categoryName": "식비",
         "monthlyBudget": 400000,
         "remainingBudget": 400000,
         "recommendExpenseAmount": 13300,
-        "availableExpenseAmount": 28500,
-        "message": "절약을 잘 실천하고 계세요! 오늘도 절약 도전!"
+        "availableExpenseAmount": 36300,
+        "message": "😊 절약을 잘 실천하고 계세요! 오늘도 절약 도전!"
       },
       {
         "categoryID": 2,
+        "categoryName": "주거비",
         "monthlyBudget": 400000,
-        "remainingBudget": 4000,
+        "remainingBudget": 14000,
         "recommendExpenseAmount": 13300,
-        "availableExpenseAmount": 200,
-        "message": "추천 지출 금액을 초과하였어요. 절약해주세요!"
+        "availableExpenseAmount": 1200,
+        "message": "🥺 추천 지출 금액을 초과하였어요. 절약해주세요!"
       },
       {
         "categoryID": 4,
+        "categoryName": "의류",
         "monthlyBudget": 400000,
-        "remainingBudget": 400000,
+        "remainingBudget": 390000,
         "recommendExpenseAmount": 13300,
-        "availableExpenseAmount": 28500,
-        "message": "절약을 잘 실천하고 계세요! 오늘도 절약 도전!"
+        "availableExpenseAmount": 35400,
+        "message": "😊 절약을 잘 실천하고 계세요! 오늘도 절약 도전!"
       }
     ]
   }
